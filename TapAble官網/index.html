@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <title>TapAble｜公共觸控機台無障礙導引</title>
+  <meta name="description" content="TapAble 把公共觸控機台的操作說明帶到手機上，讓視障者用熟悉的螢幕報讀工具，聽懂每個步驟、找到按鈕和取件位置。">
+  <link rel="icon" type="image/png" href="assets/tapable.png">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/notosanstc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳至主要內容</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M3.8 12h16.4m-7-7 7 7-7 7"/></symbol>
+    <symbol id="arrow-out" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+    <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="ig" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.3"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.8" cy="6.4" r="1.25" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="youtube" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M12 3.8c2.2 0 6.24.02 8.45.55a3.1 3.1 0 0 1 2.14 2.17c.38 1.5.5 3.22.5 5.48s-.12 3.98-.5 5.48a3.1 3.1 0 0 1-2.14 2.17c-2.21.53-6.25.55-8.45.55s-6.24-.02-8.45-.55a3.1 3.1 0 0 1-2.14-2.17C1.03 15.98.91 14.26.91 12s.12-3.98.5-5.48a3.1 3.1 0 0 1 2.14-2.17C5.76 3.82 9.8 3.8 12 3.8zM9.7 8.42v7.16L15.9 12z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.8"/><path d="m10 8.2 6.3 3.8-6.3 3.8z" stroke-width="1" fill="currentColor"/></symbol>
+    <symbol id="line" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.5C5.65 1.5.5 5.64.5 10.74c0 4.55 4.07 8.34 9.56 9.1.37.08.89.25 1 .56.12.29.08.72.04 1.02l-.16 1a.54.54 0 0 0 .8.58c1.04-.4 6.3-3.69 8.83-6.37 1.78-1.82 2.93-3.66 2.93-5.89C23.5 5.64 18.35 1.5 12 1.5Z"/><path d="M5 8.9v3.9h2.1M8.8 8.9v3.9m2 0V8.9l3 3.9V8.9m4.9 0h-2.6v3.9h2.6m-2.6-2h2.25" stroke="var(--cut,#14787d)" stroke-width="1.2"/></symbol>
+    <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
+  </svg>
+  <header class="bar">
+    <div class="wrap bar-content">
+      <a class="brand" href="#top" aria-label="TapAble 首頁"><img src="assets/tapable.png" width="900" height="690" alt="TapAble"></a>
+      <nav id="navigation" aria-label="主導覽">
+        <a href="#about">產品介紹</a>
+        <a href="#product">使用方式</a>
+        <a href="#team">團隊介紹</a>
+        <a href="#awards">獲獎紀錄</a>
+        <a href="#contact">聯絡我們</a>
+      </nav>
+      <div class="bar-actions">
+        <div class="socials"><a class="" aria-label="TapAble Instagram（另開分頁）" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/tapable_?bqrl=cHBvMWltZGFoMnI0"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg></a><a class="" aria-label="YouTube 產品介紹影片（另開分頁）" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=2scmBUHF5O8"><svg class="icon" aria-hidden="true"><use href="#youtube"/></svg></a></div><a class="btn primary" aria-label="加入 TapAble LINE 官方帳號（另開分頁）" target="_blank" rel="noopener noreferrer" href="https://line.me/R/ti/p/@884qyjsz"><svg class="icon" aria-hidden="true"><use href="#line"/></svg>LINE 官方帳號</a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" aria-label="開啟導覽選單">
+          <svg class="icon" aria-hidden="true"><use href="#menu-icon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="headline" lang="en">Access<br>For All<span>.</span></h1>
+          <p class="tagline" lang="en">Every Touch Matters.</p>
+          <p class="hero-text">TapAble 讓視障者用手機感應 NFC 貼紙，跟著語音提示，自主操作公共觸控機台。</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="https://line.me/R/ti/p/@884qyjsz" target="_blank" rel="noopener noreferrer" aria-label="開始體驗，開啟 TapAble LINE 官方帳號（另開分頁）">開始體驗 <svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a>
+            <a class="btn outlined" href="https://www.youtube.com/watch?v=2scmBUHF5O8" target="_blank" rel="noopener noreferrer" aria-label="觀看 TapAble 產品介紹影片，前往 YouTube（另開分頁）"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> 觀看影片</a>
+          </div>
+        </div>
+        <div class="scene" role="img" aria-label="手機感應 NFC 標籤後，TapAble 開啟校園成績列印機語音導引的示意圖。">
+          <div class="scene-inner" aria-hidden="true">
+            <svg class="ripples" viewBox="0 0 720 720" fill="none">
+              <g stroke="currentColor">
+                <circle cx="360" cy="360" r="128" opacity=".8"/>
+                <circle cx="360" cy="360" r="177" opacity=".69"/>
+                <circle cx="360" cy="360" r="226" opacity=".56"/>
+                <circle cx="360" cy="360" r="275" opacity=".39"/>
+                <circle cx="360" cy="360" r="324" opacity=".24"/>
+              </g>
+              <g fill="currentColor">
+                <circle cx="124.3" cy="218.3" r="6.5"/>
+                <circle cx="558.1" cy="251.2" r="4.1"/>
+                <circle cx="608" cy="478.8" r="9.4"/>
+                <circle cx="264.4" cy="564.8" r="4.1"/>
+              </g>
+            </svg>
+            <div class="phone">
+              <i class="power"></i><i class="silent"></i><i class="louder"></i><i class="quieter"></i>
+              <div class="glass">
+                <div class="display">
+                  <div class="status">
+                    <span>9:41</span>
+                    <svg width="54" height="13" viewBox="0 0 54 13" fill="#111">
+                      <rect x="0" y="8" width="2.7" height="3.6" rx=".6"/><rect x="3.7" y="6" width="2.7" height="5.6" rx=".6"/><rect x="7.4" y="3.5" width="2.7" height="8.1" rx=".6"/><rect x="11.1" y="1" width="2.7" height="10.6" rx=".6"/>
+                      <path d="M17.1 4.1Q24-2.1 31 4.1L29.5 5.8Q24 1.2 18.6 5.8ZM19.7 7Q24 3 28.4 7L26.8 8.5Q24 6.1 21.3 8.5ZM22.2 9.6Q24 8 26 9.6L24.1 11.8Z"/>
+                      <rect x="34.5" y="1.8" width="17" height="9.4" rx="2.2" fill="none" stroke="#777" stroke-width=".8"/><rect x="36" y="3.15" width="14" height="6.7" rx="1.2"/><path d="M52.5 5q2 1.5 0 3Z"/>
+                    </svg>
+                  </div>
+                  <div class="camera"></div>
+                  <img class="device-logo" src="assets/tapable.png" alt="" width="900" height="690">
+                  <div class="audio-art"><i style="--height:4%;--delay:-0.00s;--alpha:0.30"></i><i style="--height:6%;--delay:-0.13s;--alpha:0.35"></i><i style="--height:11%;--delay:-0.25s;--alpha:0.39"></i><i style="--height:16%;--delay:-0.38s;--alpha:0.43"></i><i style="--height:9%;--delay:-0.51s;--alpha:0.48"></i><i style="--height:20%;--delay:-0.64s;--alpha:0.52"></i><i style="--height:36%;--delay:-0.76s;--alpha:0.56"></i><i style="--height:45%;--delay:-0.89s;--alpha:0.60"></i><i style="--height:26%;--delay:-1.02s;--alpha:0.64"></i><i style="--height:14%;--delay:-1.14s;--alpha:0.68"></i><i style="--height:23%;--delay:-1.27s;--alpha:0.72"></i><i style="--height:29%;--delay:-1.40s;--alpha:0.75"></i><i style="--height:14%;--delay:-1.52s;--alpha:0.79"></i><i style="--height:21%;--delay:-1.65s;--alpha:0.82"></i><i style="--height:45%;--delay:-1.78s;--alpha:0.85"></i><i style="--height:63%;--delay:-1.91s;--alpha:0.88"></i><i style="--height:86%;--delay:-0.08s;--alpha:0.91"></i><i style="--height:57%;--delay:-0.21s;--alpha:0.94"></i><i style="--height:33%;--delay:-0.34s;--alpha:0.96"></i><i style="--height:76%;--delay:-0.46s;--alpha:0.99"></i><i style="--height:99%;--delay:-0.59s;--alpha:1.00"></i><i style="--height:83%;--delay:-0.72s;--alpha:0.99"></i><i style="--height:48%;--delay:-0.84s;--alpha:0.96"></i><i style="--height:29%;--delay:-0.97s;--alpha:0.94"></i><i style="--height:54%;--delay:-1.10s;--alpha:0.91"></i><i style="--height:74%;--delay:-1.22s;--alpha:0.88"></i><i style="--height:51%;--delay:-1.35s;--alpha:0.85"></i><i style="--height:28%;--delay:-1.48s;--alpha:0.82"></i><i style="--height:13%;--delay:-1.61s;--alpha:0.79"></i><i style="--height:19%;--delay:-1.73s;--alpha:0.75"></i><i style="--height:42%;--delay:-1.86s;--alpha:0.72"></i><i style="--height:28%;--delay:-0.04s;--alpha:0.68"></i><i style="--height:16%;--delay:-0.16s;--alpha:0.64"></i><i style="--height:11%;--delay:-0.29s;--alpha:0.60"></i><i style="--height:18%;--delay:-0.42s;--alpha:0.56"></i><i style="--height:29%;--delay:-0.55s;--alpha:0.52"></i><i style="--height:18%;--delay:-0.67s;--alpha:0.48"></i><i style="--height:8%;--delay:-0.80s;--alpha:0.43"></i><i style="--height:12%;--delay:-0.93s;--alpha:0.39"></i><i style="--height:6%;--delay:-1.05s;--alpha:0.35"></i><i style="--height:5%;--delay:-1.18s;--alpha:0.30"></i></div>
+                  <div class="guide-title">校園成績列印機</div>
+                  <div class="guide-state"><span></span> 語音導引中</div>
+                  <span class="gesture"></span>
+                </div>
+              </div>
+            </div>
+            <div class="chip-shadow"></div>
+            <div class="chip">
+              <div class="chip-face">
+                <svg viewBox="0 0 72 65" fill="none" stroke="currentColor" stroke-width="5.7" stroke-linecap="round">
+                  <path d="M12 22.5q6 10 0 20M24 16q10 16.5 0 33M36 9.5q14 23 0 46M48 3q18 29.5 0 59"/>
+                </svg>
+                <b>NFC</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="benefits" aria-label="產品介紹">
+      <div class="wrap">
+        <ul role="list">
+          <li>
+            <svg viewBox="0 0 64 64" class="feature-icon" aria-hidden="true">
+              <rect x="9" y="7" width="28" height="50" rx="5.5"/><path d="M19 12h8M20 51h6"/>
+              <g class="signal"><path d="M43 23q6 9 0 18M49 18q10 14 0 28M55 13q14 19 0 38"/><circle cx="23" cy="32" r="4" fill="currentColor" stroke="none"/></g>
+            </svg>
+            <div><h2>碰一下，開啟導引</h2><p>感應 NFC 貼紙，免安裝 App。</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 64 64" class="feature-icon" aria-hidden="true">
+              <path d="M7 37v-6a25 25 0 0 1 50 0v6M13 30h3a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3h-3a6 6 0 0 1-6-6V36a6 6 0 0 1 6-6Zm38 0h-3a3 3 0 0 0-3 3v17a3 3 0 0 0 3 3h3a6 6 0 0 0 6-6V36a6 6 0 0 0-6-6Z"/>
+              <path class="signal" d="M26 33v8m6-15v22m6-17v12"/>
+            </svg>
+            <div><h2>聽提示，自主操作</h2><p>沿用手機報讀器和自己的耳機。</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 64 64" class="feature-icon" aria-hidden="true">
+              <path d="M14 56V9a3 3 0 0 1 3-3h30a3 3 0 0 1 3 3v47M9 57h46M25 45h14"/><rect class="signal" x="20" y="13" width="24" height="21" rx="2"/><path class="signal" d="m27 23 4 4 7-8"/>
+            </svg>
+            <div><h2>機台免改裝</h2><p>把操作步驟製成語音指引。</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section id="product" class="section product" aria-labelledby="product-title">
+      <div class="wrap product-layout">
+        <div class="product-copy">
+          <p class="kicker" lang="en">HOW IT WORKS</p>
+          <h2 id="product-title">手機怎麼帶你操作機台？</h2>
+          <p class="intro">從選擇語言到取回成績單，試試看手機怎麼引導你操作校園成績列印機。</p>
+          <ol class="steps" aria-label="切換操作示意畫面">
+            <li>
+              <button class="step" type="button" aria-pressed="true" aria-controls="screen-preview" data-image="guide.jpg" data-alt="引導頁列出北科大成績列印暨自動化繳費機，共有八個步驟。">
+                <span class="number" aria-hidden="true">01</span>
+                <span><strong>碰一下，找到機台</strong><span class="mobile-label">選擇機台</span><span class="explain">將手機靠近 NFC 貼紙，開啟引導頁。也能直接從清單選擇機台。</span></span>
+                <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+              </button>
+            </li>
+            <li>
+              <button class="step" type="button" aria-pressed="false" aria-controls="screen-preview" data-image="language.jpg" data-alt="第一步選語言。螢幕右側有兩個大按鈕，中文版在上，英文版在下。">
+                <span class="number" aria-hidden="true">02</span>
+                <span><strong>聽提示，找到按鈕</strong><span class="mobile-label">選擇語言</span><span class="explain">VoiceOver 或 TalkBack 會念出按鈕位置。要選中文版，請按螢幕右側上方的按鈕。</span></span>
+                <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+              </button>
+            </li>
+            <li>
+              <button class="step" type="button" aria-pressed="false" aria-controls="screen-preview" data-image="finish.jpg" data-alt="第八步取件。機台下方是成績單出口，中段是收據出口。">
+                <span class="number" aria-hidden="true">03</span>
+                <span><strong>跟著指引，取回文件</strong><span class="mobile-label">取回文件</span><span class="explain">列印完成後，手機會提醒你從機台下方拿成績單，再從中間的出口取回收據。</span></span>
+                <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+              </button>
+            </li>
+          </ol>
+        </div>
+        <figure class="screen-preview" id="screen-preview">
+          <p class="mobile-hint" aria-live="polite"></p>
+          <div class="screen-stage">
+            <div class="screen-frame">
+              <img id="guide-image" src="assets/guide.jpg" alt="引導頁列出北科大成績列印暨自動化繳費機，共有八個步驟。" width="520" height="988">
+            </div>
+          </div>
+          <figcaption aria-live="polite"><span id="guide-caption">選擇機台</span> <span aria-hidden="true">／</span> 成績列印機原型畫面</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="details-section" aria-labelledby="tech-title">
+      <div class="wrap details-grid">
+        <div>
+          <p class="kicker" lang="en">FAQ</p>
+          <h2 id="tech-title">一台機器，<br>一份聽得懂的說明。</h2>
+        </div>
+        <div class="notes">
+          <details open>
+            <summary>目前可以體驗哪些功能？</summary>
+            <p>目前可從 LINE 官方帳號查看機台引導頁。校園成績列印機已有導引原型，NFC 感應入口仍在測試。點餐頁供模擬操作，尚未串接店家，不會送出真實訂單或扣款。</p>
+          </details>
+          <details>
+            <summary>語音導引怎麼製作？</summary>
+            <p>團隊先錄下機台的實際操作過程，再用 AI 整理每個步驟，最後由人員逐一核對畫面、按鈕位置和提示內容。同一機型、相同版本的設備可以共用這份說明。</p>
+          </details>
+          <details>
+            <summary>需要下載 App 或付費嗎？</summary>
+            <p>視障使用者可以免費使用 TapAble。引導頁透過手機網頁開啟，搭配 iPhone 的 VoiceOver 或 Android 的 TalkBack，不必另外安裝 App。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="team" class="section team" aria-labelledby="team-title">
+      <div class="wrap">
+        <p class="kicker" lang="en">OUR TEAM</p>
+        <h2 id="team-title">認識 TapAble 團隊</h2>
+        <p class="intro">我們是「瑤光深鯨」，八位成員來自五所大學。我們和視障使用者一起測試，從如何找到按鈕，到取件前需要哪些提示，每一步都根據實際回饋調整。</p>
+        <ul class="people" role="list">
+          <li>
+            <div class="member-name"><h3>徐浩華</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14a8 8 0 1 1 14 0l-3.2 4H8.2zM9 22h6M12 18v-7m-2-1 2 2 2-2"/></svg></div>
+            <p class="role">產品與技術</p>
+            <p class="bio">開發第一版語音導引原型，設計使用者訪談，並建立 AI 輔助的機台建檔流程。</p>
+            <p class="school">國立臺北科技大學<wbr>經營管理系</p>
+          </li>
+          <li>
+            <div class="member-name"><h3>洪聖崴</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 3l-4 18"/></svg></div>
+            <p class="role">軟體工程</p>
+            <p class="bio">開發點餐頁，維護 LINE 官方帳號和線上引導頁，讓使用者能從手機開啟服務。</p>
+            <p class="school">國立臺北科技大學<wbr>經營管理系</p>
+          </li>
+          <li>
+            <div class="member-name"><h3>林亭汝</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M8 12v-2m2.5 2V7.5M13 12v-1"/></svg></div>
+            <p class="role">使用者研究</p>
+            <p class="bio">整理視障者的訪談與實測紀錄，找出影響獨立操作的環節，提供設計改進方向。</p>
+            <p class="school">國立臺北科技大學<wbr>經營管理系</p>
+          </li>
+          <li>
+            <div class="member-name"><h3>范振恩</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2 6 3 9 3v6c0 4.6-3.5 8.3-9 11-5.5-2.7-9-6.4-9-11V5c3 0 6-1 9-3Z"/><path d="m8.5 11 2.4 2.5 4.8-5"/></svg></div>
+            <p class="role">商業與合規</p>
+            <p class="bio">規劃商業模式，研究金融服務的合規要求與場域安全措施。</p>
+            <p class="school">銘傳大學<wbr>財務金融學系</p>
+          </li>
+          <li>
+            <div class="member-name"><h3>劉芯妤</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 16v-3m6 3v-5m6 5V9M3 9l5-3 4 1 7-5m-5 0h5v5"/></svg></div>
+            <p class="role">市場開發</p>
+            <p class="bio">蒐集校園成績列印機的現場資料，負責對外提案，曾主講 LINE AI 決選簡報。</p>
+            <p class="school">國立臺北科技大學<wbr>經營管理系</p>
+          </li>
+          <li>
+            <div class="member-name"><h3>鄭博仁</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9l7 8-8 8-8-7zM4 4l6.3 6.3M10 22l12-12"/><circle cx="11.5" cy="11.5" r="2"/></svg></div>
+            <p class="role">UI／UX 設計</p>
+            <p class="bio">負責點餐頁介面，調整文字大小、色彩對比和按鈕名稱，讓每一步更容易理解。</p>
+            <p class="school">東吳大學<wbr>資料科學系</p>
+          </li>
+          <li>
+            <div class="member-name"><h3>呂詠捷</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <p class="role">場域實測與營運</p>
+            <p class="bio">協調合作場地、測試時間與現場動線，彙整參與者的回饋，追蹤修正進度。</p>
+            <p class="school">國立高雄科技大學<wbr>漁業科技與管理系</p>
+          </li>
+          <li>
+            <div class="member-name"><h3>曾瀚平</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3.5"/><path d="M4 6v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0"/></svg></div>
+            <p class="role">系統架構與軟體開發</p>
+            <p class="bio">設計後端 API 與資料庫，整合 AI 辨識和語音導引模組，改善系統效能。</p>
+            <p class="school">國立陽明交通大學<wbr>資訊管理所</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section id="awards" class="section awards" aria-labelledby="award-title">
+      <div class="wrap">
+        <div class="awards-title">
+          <div>
+            <p class="kicker" lang="en">AWARDS &amp; RECOGNITION</p>
+            <h2 id="award-title">獲獎與入圍紀錄</h2>
+          </div>
+          <div role="group" aria-label="篩選競賽地區" class="filters">
+            <button type="button" aria-controls="results" aria-pressed="true" data-choice="all">全部</button>
+            <button type="button" aria-controls="results" aria-pressed="false" data-choice="tw">臺灣</button>
+            <button type="button" aria-controls="results" aria-pressed="false" data-choice="hk">香港夥伴</button>
+          </div>
+        </div>
+        <p class="sr-only" id="result-count" role="status">共 9 項紀錄</p>
+        <ul id="results" role="list">
+          <li class="place" data-region="tw">
+            <span class="region">2026 <small>臺灣</small></span>
+            <span class="event">BUILDMODE GEN-AI Hackathon 2026</span>
+            <strong>亞軍</strong>
+          </li>
+          <li class="place" data-region="tw">
+            <span class="region">2026 <small>臺灣</small></span>
+            <span class="event">全國商管暨跨域創新實務專題競賽</span>
+            <strong>季軍</strong>
+          </li>
+          <li class="place" data-region="tw">
+            <span class="region">2026 <small>臺灣</small></span>
+            <span class="event">LINE AI 創新創業競賽</span>
+            <strong>季軍</strong>
+          </li>
+          <li class="place" data-region="tw">
+            <span class="region">2026 <small>臺灣</small></span>
+            <span class="event">AIDA AI 創意設計大賽（台灣人工智慧協會）</span>
+            <strong>特優獎</strong>
+          </li>
+          <li class="final" data-region="tw">
+            <span class="region">2026 <small>臺灣</small></span>
+            <span class="event">第六屆台灣尤努斯創新獎</span>
+            <strong>入圍決賽（233取10）</strong>
+          </li>
+          <li class="final" data-region="tw">
+            <span class="region">2026 <small>臺灣</small></span>
+            <span class="event">第十屆 3S 創客競賽</span>
+            <strong>入圍獎</strong>
+          </li>
+          <li class="place" data-region="tw">
+            <span class="region">2026 <small>臺灣</small></span>
+            <span class="event">新竹縣青春靚點子全國學生創業挑戰賽</span>
+            <strong>季軍</strong>
+          </li>
+          <li class="place" data-region="hk">
+            <span class="region">2026–2027 <small>香港夥伴</small></span>
+            <span class="event">香港理工大學 PolyU Micro Fund</span>
+            <strong>Semi-final Winner A</strong>
+          </li>
+          <li class="final" data-region="hk">
+            <span class="region">2026–2027 <small>香港夥伴</small></span>
+            <span class="event">香港社會創業挑戰賽（HKSEC）</span>
+            <strong>準決賽</strong>
+          </li>
+        </ul>
+        <p class="region-note">香港夥伴以 TapAble 香港版參與兩項計畫。</p>
+      </div>
+    </section>
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="kicker" lang="en">CONNECT WITH US</p>
+        <h2 id="contact-title">與 TapAble 聯繫</h2>
+        <div class="channels">
+          <a class="channel" aria-label="LINE 官方帳號 @884qyjsz（另開分頁）" target="_blank" rel="noopener noreferrer" href="https://line.me/R/ti/p/@884qyjsz"><svg class="icon" aria-hidden="true"><use href="#line"/></svg><span><b>LINE 官方帳號</b><small>@884qyjsz</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a>
+          <a class="channel" aria-label="Instagram @tapable_（另開分頁）" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/tapable_?bqrl=cHBvMWltZGFoMnI0"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg><span><b>Instagram</b><small>@tapable_</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a>
+          <a class="channel" aria-label="YouTube 觀看產品介紹影片（另開分頁）" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=2scmBUHF5O8"><svg class="icon" aria-hidden="true"><use href="#youtube"/></svg><span><b>YouTube</b><small>觀看產品介紹影片</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#top" aria-label="TapAble 首頁"><img src="assets/tapable-inverse.png" alt="TapAble" width="369" height="286"></a>
+      <p lang="en">A World Within Reach.</p>
+      <small>© 2026 TapAble 瑤光深鯨</small>
+      <a class="back" href="#top" aria-label="回到頁首"><svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
