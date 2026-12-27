@@ -3,14 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    // 在瀏覽器定位片段之前處理舊手機入口。站內點擊仍沿用原生錨點。
+    (() => {
+      if (!matchMedia('(max-width:760px), (pointer:coarse) and (max-width:1024px)').matches) return;
+      const fragment = location.hash;
+      if (fragment && fragment !== '#top' && fragment !== '#team') return;
+      const nav = performance.getEntriesByType('navigation')[0];
+      if (nav && nav.type === 'back_forward') return;
+      if (fragment === '#team') {
+        history.replaceState(history.state, '', location.pathname + location.search);
+      }
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      let interacted = false;
+      const mark = () => { interacted = true; };
+      const inputs = ['pointerdown','touchstart','wheel','keydown','hashchange'];
+      for (const event of inputs) addEventListener(event, mark, {once:true, passive:true});
+      addEventListener('pageshow', event => {
+        if (!event.persisted && !interacted && (!location.hash || location.hash === '#top')) {
+          window.scrollTo({left:0,top:0,behavior:'instant'});
+        }
+        for (const input of inputs) removeEventListener(input, mark);
+        // Allow normal Back/Forward navigation once the initial position is settled.
+        requestAnimationFrame(() => {
+          if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+        });
+      }, {once:true});
+    })();
+  </script>
   <meta name="theme-color" content="#faf9f5">
-  <title>TapAble｜公共觸控機台無障礙導引</title>
-  <meta name="description" content="TapAble 把公共觸控機台的操作說明帶到手機上，讓視障者用熟悉的螢幕報讀工具，聽懂每個步驟、找到按鈕和取件位置。">
+  <title>TapAble｜數位服務的友善操作解決方案</title>
+  <meta name="description" content="TapAble 從視障使用者的操作需求出發，把自助設備的畫面與步驟轉成手機語音指引。探索校園列印、模擬點餐，以及醫療和公共服務的合作機會。">
+  <link rel="canonical" href="https://bear0824.github.io/TapAble/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="TapAble">
+  <meta property="og:title" content="TapAble｜數位服務的友善操作解決方案">
+  <meta property="og:description" content="TapAble 從視障使用者的操作需求出發，把自助設備的畫面與步驟轉成手機語音指引。探索校園列印、模擬點餐，以及醫療和公共服務的合作機會。">
+  <meta property="og:image" content="https://bear0824.github.io/TapAble/assets/tapable.png">
+  <meta property="og:image:alt" content="TapAble 標誌">
+  <meta property="og:url" content="https://bear0824.github.io/TapAble/">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://bear0824.github.io/TapAble/#site",
+      "name": "TapAble",
+      "inLanguage": "zh-Hant-TW",
+      "description": "TapAble 從視障使用者的操作需求出發，把自助設備的畫面與步驟轉成手機語音指引。探索校園列印、模擬點餐，以及醫療和公共服務的合作機會。",
+      "url": "https://bear0824.github.io/TapAble/",
+      "publisher": {
+        "@id": "https://bear0824.github.io/TapAble/#group"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://bear0824.github.io/TapAble/#group",
+      "name": "TapAble 瑤光深鯨",
+      "url": "https://bear0824.github.io/TapAble/",
+      "logo": "https://bear0824.github.io/TapAble/assets/tapable.png",
+      "sameAs": [
+        "https://www.instagram.com/tapable_?bqrl=cHBvMWltZGFoMnI0",
+        "https://line.me/R/ti/p/@884qyjsz"
+      ]
+    }
+  ]
+}</script>
   <link rel="icon" type="image/png" href="assets/tapable.png">
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/notosanstc.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script src="site.js" defer></script>
+  <link rel="preload" href="assets/fonts/notosanstc.woff2?v=2.1" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=2.1">
+  <link rel="preload" as="script" href="data/content.js">
+  <link rel="preload" as="script" href="render.js">
+  <link rel="preload" as="script" href="site.js?v=2.1">
 </head>
 <body id="top">
   <a class="skip" href="#main">跳至主要內容</a>
@@ -25,19 +91,43 @@
     <symbol id="line" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.5C5.65 1.5.5 5.64.5 10.74c0 4.55 4.07 8.34 9.56 9.1.37.08.89.25 1 .56.12.29.08.72.04 1.02l-.16 1a.54.54 0 0 0 .8.58c1.04-.4 6.3-3.69 8.83-6.37 1.78-1.82 2.93-3.66 2.93-5.89C23.5 5.64 18.35 1.5 12 1.5Z"/><path d="M5 8.9v3.9h2.1M8.8 8.9v3.9m2 0V8.9l3 3.9V8.9m4.9 0h-2.6v3.9h2.6m-2.6-2h2.25" stroke="var(--cut,#14787d)" stroke-width="1.2"/></symbol>
     <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
     <symbol id="close-icon" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
+    <symbol id="v-campus" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v8"/></symbol>
+    <symbol id="v-food" viewBox="0 0 24 24"><path d="M3 3v5q0 4 4 4t4-4V3M7 3v18M20 3q-5 2-5 11h5m0-11v18"/></symbol>
+    <symbol id="v-health" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+    <symbol id="v-train" viewBox="0 0 24 24"><path d="M5 15V6q0-3 3-3h8q3 0 3 3v9q0 3-3 3H8q-3 0-3-3ZM5 11h14M12 3v8M8 14h1m6 0h1M9 18l-3 3m9-3 3 3"/></symbol>
+    <symbol id="v-city" viewBox="0 0 24 24"><path d="M3 9h18L12 3 3 9ZM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/></symbol>
+    <symbol id="v-finance" viewBox="0 0 24 24"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6l-9-4ZM8 12l3 3 5-6"/></symbol>
+    <symbol id="v-phone-icon" viewBox="0 0 24 24"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM10 5h4M11 19h2"/></symbol>
+    <symbol id="v-audio" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v7H5q-2 0-2-2v-5Zm18 0h-4v7h2q2 0 2-2v-5ZM12 10v6"/></symbol>
+    <symbol id="v-steps-icon" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 5l1 1 2-2M3 11l1 1 2-2M3 17l1 1 2-2"/></symbol>
+    <symbol id="v-equipment" viewBox="0 0 24 24"><path d="M5 21V3h14v18M3 21h18M8 6h8v7H8zM10 17h4"/></symbol>
+    <symbol id="v-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+    <symbol id="v-quote" viewBox="0 0 24 24"><path d="M4 17h6v-6H6q0-4 4-4V4q-6 0-6 7Zm10 0h6v-6h-4q0-4 4-4V4q-6 0-6 7Z"/></symbol>
+    <symbol id="v-people" viewBox="0 0 24 24"><path d="M3 20v-2q0-5 6-5t6 5v2M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4a3 3 0 0 1 0 6M18 14q4 1 4 6"/></symbol>
+    <symbol id="v-study" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 15v-3m4 3V8m4 7v-5"/></symbol>
+    <symbol id="v-headset" viewBox="0 0 24 24"><path d="M3 11h4l5-5v12l-5-5H3zM15 8q4 4 0 8M18 5q7 7 0 14"/></symbol>
+    <symbol id="v-prototype" viewBox="0 0 24 24"><path d="M12 2 3 7l9 5 9-5-9-5ZM3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="v-simulation" viewBox="0 0 24 24"><path d="M7 4v16l13-8L7 4Z"/></symbol>
+    <symbol id="v-planned" viewBox="0 0 24 24"><path d="M12 7v5l3 2M12 2a10 10 0 1 1-.01 0Z"/></symbol>
+    <symbol id="v-review" viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 1 1-.01 0ZM16 16l5 5"/></symbol>
+    <symbol id="v-pilot" viewBox="0 0 24 24"><path d="M5 21V3l14 4-14 5"/></symbol>
+    <symbol id="v-photo" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 17l6-7 5 5 2-2 5 5M15 9h1"/></symbol>
   </svg>
   <header class="bar">
     <div class="wrap bar-content">
-      <a class="brand" href="#top" aria-label="TapAble 首頁"><img src="assets/tapable.png" width="900" height="690" alt="TapAble"></a>
+      <a class="brand" href="#top" aria-label="TapAble 首頁"><img src="assets/tapable.webp" width="320" height="245" alt="TapAble"></a>
       <nav id="navigation" aria-label="主導覽">
-        <a href="#about">產品介紹</a>
-        <a href="#product">使用方式</a>
-        <a href="#team">團隊介紹</a>
-        <a href="#awards">獲獎紀錄</a>
+        <a href="#problem">產品介紹</a>
+        <a href="#how-it-works">使用方式</a>
+        <a href="#impact">社會影響力</a>
+        <a href="#applications">應用場域</a>
+        <a href="#business">商業合作</a>
+        <a href="#awards">關於我們</a>
         <a href="#contact">聯絡我們</a>
       </nav>
       <div class="bar-actions">
-        <div class="socials"><a class="" aria-label="TapAble Instagram（另開分頁）" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/tapable_?bqrl=cHBvMWltZGFoMnI0"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg></a><a class="" aria-label="YouTube 產品介紹影片（另開分頁）" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=2scmBUHF5O8"><svg class="icon" aria-hidden="true"><use href="#youtube"/></svg></a></div><a class="btn primary" aria-label="加入 TapAble LINE 官方帳號（另開分頁）" target="_blank" rel="noopener noreferrer" href="https://line.me/R/ti/p/@884qyjsz"><svg class="icon" aria-hidden="true"><use href="#line"/></svg>LINE 官方帳號</a>
+        <div class="socials"><a data-network="instagram" aria-label="TapAble Instagram（另開分頁）" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/tapable_?bqrl=cHBvMWltZGFoMnI0"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg></a><a data-network="youtube" aria-label="YouTube 產品介紹影片（另開分頁）" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=2scmBUHF5O8"><svg class="icon" aria-hidden="true"><use href="#youtube"/></svg></a></div>
+        <a href="#demo" class="btn primary" data-event="click_demo">立即體驗 <svg class="icon" aria-hidden="true" focusable="false"><use href="#arrow-right"/></svg></a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" aria-label="開啟導覽選單">
           <svg class="icon" aria-hidden="true"><use href="#menu-icon"/></svg>
         </button>
@@ -50,11 +140,13 @@
         <div class="hero-copy">
           <h1 id="headline" lang="en">Access<br>For All<span>.</span></h1>
           <p class="tagline" lang="en">Every Touch Matters.</p>
-          <p class="hero-text">TapAble 讓視障者用手機感應 NFC 貼紙，跟著語音提示，自主操作公共觸控機台。</p>
+          <p class="hero-zh">數位服務的友善操作解決方案</p>
+          <p class="hero-text">TapAble 把自助設備的操作步驟變成手機語音指引。從視障者的需求出發，讓更多人能自己選餐、列印文件，使用日常服務。</p>
           <div class="hero-actions">
-            <a class="btn primary" href="https://line.me/R/ti/p/@884qyjsz" target="_blank" rel="noopener noreferrer" aria-label="開始體驗，開啟 TapAble LINE 官方帳號（另開分頁）">開始體驗 <svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a>
-            <a class="btn outlined" href="https://www.youtube.com/watch?v=2scmBUHF5O8" target="_blank" rel="noopener noreferrer" aria-label="觀看 TapAble 產品介紹影片，前往 YouTube（另開分頁）"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> 觀看影片</a>
+            <a data-network="line" data-event="click_demo" class="btn primary" href="https://line.me/R/ti/p/@884qyjsz" target="_blank" rel="noopener noreferrer" aria-label="體驗語音導引，開啟 LINE 官方帳號（另開分頁）">體驗語音導引 <svg class="icon" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a>
+            <a href="#business" class="btn outlined" data-event="click_business">洽詢商業合作 <svg class="icon" aria-hidden="true" focusable="false"><use href="#arrow-right"/></svg></a>
           </div>
+          <div class="hero-meta"><a data-network="youtube" class="text-link video-link" href="https://www.youtube.com/watch?v=2scmBUHF5O8" target="_blank" rel="noopener noreferrer" aria-label="觀看介紹影片，開啟 YouTube（另開分頁）">觀看介紹影片 <svg class="icon" aria-hidden="true" focusable="false"><use href="#play"/></svg></a><span>透過 LINE 體驗，NFC 入口測試中</span></div>
         </div>
         <div class="scene" role="img" aria-label="手機感應 NFC 標籤後，TapAble 開啟校園成績列印機語音導引的示意圖。">
           <div class="scene-inner" aria-hidden="true">
@@ -86,7 +178,7 @@
                     </svg>
                   </div>
                   <div class="camera"></div>
-                  <img class="device-logo" src="assets/tapable.png" alt="" width="900" height="690">
+                  <img class="device-logo" src="assets/tapable.webp" alt="" width="320" height="245">
                   <div class="audio-art"><i style="--height:4%;--delay:-0.00s;--alpha:0.30"></i><i style="--height:6%;--delay:-0.13s;--alpha:0.35"></i><i style="--height:11%;--delay:-0.25s;--alpha:0.39"></i><i style="--height:16%;--delay:-0.38s;--alpha:0.43"></i><i style="--height:9%;--delay:-0.51s;--alpha:0.48"></i><i style="--height:20%;--delay:-0.64s;--alpha:0.52"></i><i style="--height:36%;--delay:-0.76s;--alpha:0.56"></i><i style="--height:45%;--delay:-0.89s;--alpha:0.60"></i><i style="--height:26%;--delay:-1.02s;--alpha:0.64"></i><i style="--height:14%;--delay:-1.14s;--alpha:0.68"></i><i style="--height:23%;--delay:-1.27s;--alpha:0.72"></i><i style="--height:29%;--delay:-1.40s;--alpha:0.75"></i><i style="--height:14%;--delay:-1.52s;--alpha:0.79"></i><i style="--height:21%;--delay:-1.65s;--alpha:0.82"></i><i style="--height:45%;--delay:-1.78s;--alpha:0.85"></i><i style="--height:63%;--delay:-1.91s;--alpha:0.88"></i><i style="--height:86%;--delay:-0.08s;--alpha:0.91"></i><i style="--height:57%;--delay:-0.21s;--alpha:0.94"></i><i style="--height:33%;--delay:-0.34s;--alpha:0.96"></i><i style="--height:76%;--delay:-0.46s;--alpha:0.99"></i><i style="--height:99%;--delay:-0.59s;--alpha:1.00"></i><i style="--height:83%;--delay:-0.72s;--alpha:0.99"></i><i style="--height:48%;--delay:-0.84s;--alpha:0.96"></i><i style="--height:29%;--delay:-0.97s;--alpha:0.94"></i><i style="--height:54%;--delay:-1.10s;--alpha:0.91"></i><i style="--height:74%;--delay:-1.22s;--alpha:0.88"></i><i style="--height:51%;--delay:-1.35s;--alpha:0.85"></i><i style="--height:28%;--delay:-1.48s;--alpha:0.82"></i><i style="--height:13%;--delay:-1.61s;--alpha:0.79"></i><i style="--height:19%;--delay:-1.73s;--alpha:0.75"></i><i style="--height:42%;--delay:-1.86s;--alpha:0.72"></i><i style="--height:28%;--delay:-0.04s;--alpha:0.68"></i><i style="--height:16%;--delay:-0.16s;--alpha:0.64"></i><i style="--height:11%;--delay:-0.29s;--alpha:0.60"></i><i style="--height:18%;--delay:-0.42s;--alpha:0.56"></i><i style="--height:29%;--delay:-0.55s;--alpha:0.52"></i><i style="--height:18%;--delay:-0.67s;--alpha:0.48"></i><i style="--height:8%;--delay:-0.80s;--alpha:0.43"></i><i style="--height:12%;--delay:-0.93s;--alpha:0.39"></i><i style="--height:6%;--delay:-1.05s;--alpha:0.35"></i><i style="--height:5%;--delay:-1.18s;--alpha:0.30"></i></div>
                   <div class="guide-title">校園成績列印機</div>
                   <div class="guide-state"><span></span> 語音導引中</div>
@@ -107,33 +199,37 @@
         </div>
       </div>
     </section>
-    <section id="about" class="benefits" aria-label="產品介紹">
-      <div class="wrap">
-        <ul role="list">
-          <li>
-            <svg viewBox="0 0 64 64" class="feature-icon" aria-hidden="true">
-              <rect x="9" y="7" width="28" height="50" rx="5.5"/><path d="M19 12h8M20 51h6"/>
-              <g class="signal"><path d="M43 23q6 9 0 18M49 18q10 14 0 28M55 13q14 19 0 38"/><circle cx="23" cy="32" r="4" fill="currentColor" stroke="none"/></g>
-            </svg>
-            <div><h2>碰一下，開啟導引</h2><p>感應 NFC 貼紙，免安裝 App。</p></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 64 64" class="feature-icon" aria-hidden="true">
-              <path d="M7 37v-6a25 25 0 0 1 50 0v6M13 30h3a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3h-3a6 6 0 0 1-6-6V36a6 6 0 0 1 6-6Zm38 0h-3a3 3 0 0 0-3 3v17a3 3 0 0 0 3 3h3a6 6 0 0 0 6-6V36a6 6 0 0 0-6-6Z"/>
-              <path class="signal" d="M26 33v8m6-15v22m6-17v12"/>
-            </svg>
-            <div><h2>聽提示，自主操作</h2><p>沿用手機報讀器和自己的耳機。</p></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 64 64" class="feature-icon" aria-hidden="true">
-              <path d="M14 56V9a3 3 0 0 1 3-3h30a3 3 0 0 1 3 3v47M9 57h46M25 45h14"/><rect class="signal" x="20" y="13" width="24" height="21" rx="2"/><path class="signal" d="m27 23 4 4 7-8"/>
-            </svg>
-            <div><h2>機台免改裝</h2><p>把操作步驟製成語音指引。</p></div>
-          </li>
+
+    <section id="problem" class="section problem" aria-labelledby="problem-title">
+      <span id="about" class="legacy" aria-hidden="true"></span>
+      <div class="wrap split">
+        <div><p class="kicker" lang="en">THE PROBLEM</p>
+          <h2 id="problem-title">服務搬上螢幕，<br>每個人都能順利操作嗎？</h2>
+          <p class="intro">當螢幕上只有圖示和文字，視障者難以找到按鈕，第一次使用的人也容易錯過下一步。站在機台前，大家需要知道自己有哪些選擇、按鈕在哪裡，以及操作後要確認什麼。</p>
+          <p class="statement">每個人都應該保有自主選擇與操作的權利。</p>
+        </div>
+        <ul role="list" class="pain-list">
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-food"/></svg><div><h3>自助點餐</h3><p>摸不到螢幕上的選項，很難確認餐點、價格和按鈕位置。</p></div></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-campus"/></svg><div><h3>校園行政</h3><p>列印成績單或個人文件時，請人協助也可能讓隱私曝光。</p></div></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-city"/></svg><div><h3>公共服務</h3><p>每台機器的介面都不同，選了什麼、進行到哪一步，都需要清楚的提示。</p></div></li>
         </ul>
       </div>
     </section>
-    <section id="product" class="section product" aria-labelledby="product-title">
+    <section id="solution" class="section solution" aria-labelledby="solution-title">
+      <div class="wrap">
+        <p class="kicker" lang="en">OUR SOLUTION</p>
+        <h2 id="solution-title">用熟悉的手機，聽懂下一步。</h2>
+        <p class="intro">同一台設備，使用者可以看手機上的步驟，也可以用報讀器聽取提示。TapAble 依實際介面整理選項、位置與取件方式，協助服務單位補上無障礙操作說明。</p>
+        <ul role="list" class="features">
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-phone-icon"/></svg><div><h3>手機即可使用</h3><p>從網頁開啟導引，免安裝 App，視障使用者免費使用。</p></div></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-audio"/></svg><div><h3>熟悉的語音體驗</h3><p>沿用 VoiceOver 或 TalkBack 的語速設定和自己的耳機。</p></div></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-steps-icon"/></svg><div><h3>逐步操作導引</h3><p>一次說明一個步驟，指出按鈕位置與操作方式。</p></div></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-equipment"/></svg><div><h3>既有設備導入</h3><p>依機型、介面版本與現場環境評估，減少大規模改裝需求。</p></div></li>
+        </ul>
+      </div>
+    </section>
+    <section id="how-it-works" class="section product" aria-labelledby="product-title">
+      <span id="product" class="legacy" aria-hidden="true"></span>
       <div class="wrap product-layout">
         <div class="product-copy">
           <p class="kicker" lang="en">HOW IT WORKS</p>
@@ -143,21 +239,21 @@
             <li>
               <button class="step" type="button" aria-pressed="true" aria-controls="screen-preview" data-image="guide.jpg" data-alt="引導頁列出北科大成績列印暨自動化繳費機，共有八個步驟。">
                 <span class="number" aria-hidden="true">01</span>
-                <span><strong>碰一下，找到機台</strong><span class="mobile-label">選擇機台</span><span class="explain">將手機靠近 NFC 貼紙，開啟引導頁。也能直接從清單選擇機台。</span></span>
+                <span><strong>找到機台，開啟導引</strong><span class="mobile-label">選擇機台</span><span class="explain">從機台清單選擇成績列印機。在支援 NFC 的測試場域，也可用手機感應貼紙。</span></span>
                 <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
               </button>
             </li>
             <li>
               <button class="step" type="button" aria-pressed="false" aria-controls="screen-preview" data-image="language.jpg" data-alt="第一步選語言。螢幕右側有兩個大按鈕，中文版在上，英文版在下。">
                 <span class="number" aria-hidden="true">02</span>
-                <span><strong>聽提示，找到按鈕</strong><span class="mobile-label">選擇語言</span><span class="explain">VoiceOver 或 TalkBack 會念出按鈕位置。要選中文版，請按螢幕右側上方的按鈕。</span></span>
+                <span><strong>聆聽操作提示</strong><span class="mobile-label">選擇語言</span><span class="explain">VoiceOver 或 TalkBack 會念出按鈕位置。要選中文版，請按螢幕右側上方的按鈕。</span></span>
                 <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
               </button>
             </li>
             <li>
               <button class="step" type="button" aria-pressed="false" aria-controls="screen-preview" data-image="finish.jpg" data-alt="第八步取件。機台下方是成績單出口，中段是收據出口。">
                 <span class="number" aria-hidden="true">03</span>
-                <span><strong>跟著指引，取回文件</strong><span class="mobile-label">取回文件</span><span class="explain">列印完成後，手機會提醒你從機台下方拿成績單，再從中間的出口取回收據。</span></span>
+                <span><strong>依指引操作，確認取件</strong><span class="mobile-label">取回文件</span><span class="explain">依提示操作並確認機台已完成列印。從下方拿取成績單，再從中間的出口取回收據。</span></span>
                 <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
               </button>
             </li>
@@ -167,90 +263,115 @@
           <p class="mobile-hint" aria-live="polite"></p>
           <div class="screen-stage">
             <div class="screen-frame">
-              <img id="guide-image" src="assets/guide.jpg" alt="引導頁列出北科大成績列印暨自動化繳費機，共有八個步驟。" width="520" height="988">
+              <img loading="lazy" decoding="async" id="guide-image" src="assets/guide.jpg" alt="引導頁列出北科大成績列印暨自動化繳費機，共有八個步驟。" width="520" height="988">
             </div>
           </div>
           <figcaption aria-live="polite"><span id="guide-caption">選擇機台</span> <span aria-hidden="true">／</span> 成績列印機原型畫面</figcaption>
         </figure>
       </div>
     </section>
-    <section class="details-section" aria-labelledby="tech-title">
-      <div class="wrap details-grid">
-        <div>
-          <p class="kicker" lang="en">FAQ</p>
-          <h2 id="tech-title">一台機器，<br>一份聽得懂的說明。</h2>
-        </div>
-        <div class="notes">
-          <details open>
-            <summary>目前可以體驗哪些功能？</summary>
-            <p>目前可從 LINE 官方帳號查看機台引導頁。校園成績列印機已有導引原型，NFC 感應入口仍在測試。點餐頁供模擬操作，尚未串接店家，不會送出真實訂單或扣款。</p>
-          </details>
-          <details>
-            <summary>語音導引怎麼製作？</summary>
-            <p>團隊先錄下機台的實際操作過程，再用 AI 整理每個步驟，最後由人員逐一核對畫面、按鈕位置和提示內容。同一機型、相同版本的設備可以共用這份說明。</p>
-          </details>
-          <details>
-            <summary>需要下載 App 或付費嗎？</summary>
-            <p>視障使用者可以免費使用 TapAble。引導頁透過手機網頁開啟，搭配 iPhone 的 VoiceOver 或 Android 的 TalkBack，不必另外安裝 App。</p>
-          </details>
+    <section id="demo" aria-labelledby="demo-title" class="demo section">
+      <div class="wrap">
+        <p class="kicker" lang="en">PRODUCT DEMO</p>
+        <h2 id="demo-title">選擇想體驗的服務</h2>
+        <div class="demo-list">
+          <article><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-equipment"/></svg><div>
+            <h3>校園成績列印機 <span class="state">原型體驗</span></h3>
+            <p>從 LINE 官方帳號進入引導頁，了解選擇語言、列印到取件的操作方式。</p>
+          </div><a data-network="line" data-event="click_product_demo" class="btn primary" href="https://line.me/R/ti/p/@884qyjsz" target="_blank" rel="noopener noreferrer" aria-label="體驗操作導引，開啟 LINE 官方帳號（另開分頁）">體驗操作導引 <svg class="icon" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a></article>
+          <article><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-food"/></svg><div>
+            <h3>自助點餐 <span class="state">模擬體驗</span></h3>
+            <p>模擬選餐、核對餐點與確認付款選項的過程。尚未串接店家，不會送出真實訂單或扣款。</p>
+          </div><div id="order-link" hidden></div></article>
         </div>
       </div>
     </section>
-    <section id="team" class="section team" aria-labelledby="team-title">
+    <section id="impact" aria-labelledby="impact-title" class="section impact">
       <div class="wrap">
-        <p class="kicker" lang="en">OUR TEAM</p>
-        <h2 id="team-title">認識 TapAble 團隊</h2>
-        <p class="intro">我們是「瑤光深鯨」，八位成員來自五所大學。我們和視障使用者一起測試，從如何找到按鈕，到取件前需要哪些提示，每一步都根據實際回饋調整。</p>
-        <ul class="people" role="list">
-          <li>
-            <div class="member-name"><h3>徐浩華</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14a8 8 0 1 1 14 0l-3.2 4H8.2zM9 22h6M12 18v-7m-2-1 2 2 2-2"/></svg></div>
-            <p class="role">產品與技術</p>
-            <p class="bio">開發第一版語音導引原型，設計使用者訪談，並建立 AI 輔助的機台建檔流程。</p>
-            <p class="school">國立臺北科技大學<wbr>經營管理系</p>
-          </li>
-          <li>
-            <div class="member-name"><h3>洪聖崴</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 3l-4 18"/></svg></div>
-            <p class="role">軟體工程</p>
-            <p class="bio">開發點餐頁，維護 LINE 官方帳號和線上引導頁，讓使用者能從手機開啟服務。</p>
-            <p class="school">國立臺北科技大學<wbr>經營管理系</p>
-          </li>
-          <li>
-            <div class="member-name"><h3>林亭汝</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M8 12v-2m2.5 2V7.5M13 12v-1"/></svg></div>
-            <p class="role">使用者研究</p>
-            <p class="bio">整理視障者的訪談與實測紀錄，找出影響獨立操作的環節，提供設計改進方向。</p>
-            <p class="school">國立臺北科技大學<wbr>經營管理系</p>
-          </li>
-          <li>
-            <div class="member-name"><h3>范振恩</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2 6 3 9 3v6c0 4.6-3.5 8.3-9 11-5.5-2.7-9-6.4-9-11V5c3 0 6-1 9-3Z"/><path d="m8.5 11 2.4 2.5 4.8-5"/></svg></div>
-            <p class="role">商業與合規</p>
-            <p class="bio">規劃商業模式，研究金融服務的合規要求與場域安全措施。</p>
-            <p class="school">銘傳大學<wbr>財務金融學系</p>
-          </li>
-          <li>
-            <div class="member-name"><h3>劉芯妤</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 16v-3m6 3v-5m6 5V9M3 9l5-3 4 1 7-5m-5 0h5v5"/></svg></div>
-            <p class="role">市場開發</p>
-            <p class="bio">蒐集校園成績列印機的現場資料，負責對外提案，曾主講 LINE AI 決選簡報。</p>
-            <p class="school">國立臺北科技大學<wbr>經營管理系</p>
-          </li>
-          <li>
-            <div class="member-name"><h3>鄭博仁</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9l7 8-8 8-8-7zM4 4l6.3 6.3M10 22l12-12"/><circle cx="11.5" cy="11.5" r="2"/></svg></div>
-            <p class="role">UI／UX 設計</p>
-            <p class="bio">負責點餐頁介面，調整文字大小、色彩對比和按鈕名稱，讓每一步更容易理解。</p>
-            <p class="school">東吳大學<wbr>資料科學系</p>
-          </li>
-          <li>
-            <div class="member-name"><h3>呂詠捷</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-            <p class="role">場域實測與營運</p>
-            <p class="bio">協調合作場地、測試時間與現場動線，彙整參與者的回饋，追蹤修正進度。</p>
-            <p class="school">國立高雄科技大學<wbr>漁業科技與管理系</p>
-          </li>
-          <li>
-            <div class="member-name"><h3>曾瀚平</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3.5"/><path d="M4 6v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0"/></svg></div>
-            <p class="role">系統架構與軟體開發</p>
-            <p class="bio">設計後端 API 與資料庫，整合 AI 辨識和語音導引模組，改善系統效能。</p>
-            <p class="school">國立陽明交通大學<wbr>資訊管理所</p>
-          </li>
+        <div class="split">
+          <div><p class="kicker" lang="en">REAL IMPACT</p><h2 id="impact-title">讓改變被看見。</h2></div>
+          <p class="intro" id="impact-text">我們正在與視障使用者共同測試產品，從實際操作中持續了解需求，並將於完成資料整理後公開相關成果。</p>
+        </div>
+        <div class="metrics" id="metrics" hidden></div>
+      </div>
+    </section>
+    <section id="stories" aria-labelledby="stories-title" class="section stories">
+      <div class="wrap">
+        <div class="split">
+          <div><p class="kicker" lang="en">USER STORIES</p><h2 id="stories-title">聽見使用者的聲音。</h2></div>
+          <p class="intro" id="story-text">我們正透過訪談與實際操作測試，了解視障使用者在不同場域中遇到的困難，並將這些經驗轉化為產品改善的方向。</p>
+        </div>
+        <div id="story-list" class="story-list" hidden></div>
+      </div>
+    </section>
+    <section id="applications" class="section applications" aria-labelledby="apps-title">
+      <div class="wrap">
+        <p class="kicker" lang="en">APPLICATIONS</p>
+        <h2 id="apps-title">從列印到點餐，語音能幫上什麼忙？</h2>
+        <p class="intro">目前可從 LINE 體驗校園成績列印導引。餐飲點餐處於模擬階段，醫療、交通與公共自助設備是後續規劃，金融服務仍待評估。</p>
+        <ul class="application-list" id="application-list" role="list"></ul>
+        <noscript><p>目前有校園成績列印機原型及自助點餐模擬。醫療、交通與公共服務仍在規劃，金融服務尚待安全及合規評估。</p></noscript>
+      </div>
+    </section>
+    <section id="advantages" class="section advantages" aria-labelledby="why-title">
+      <div class="wrap split">
+        <div><p class="kicker" lang="en">WHY TAPABLE</p>
+          <h2 id="why-title">為每一台機器，<br>建立一份聽得懂的操作指引。</h2>
+          <p class="intro">我們預先記錄特定機台的操作流程，透過 AI 輔助整理與人工核對，把畫面上的資訊轉成清楚的逐步說明。</p>
+          <p class="english">無障礙科技 <span lang="en">Accessible Technology</span>　輔助科技 <span lang="en">Assistive Technology</span></p>
+        </div>
+        <ul role="list" class="checks">
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-check"/></svg><div><h3>熟悉的操作方式</h3><p>用自己的手機報讀器和耳機，依平常的習慣操作。</p></div></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-check"/></svg><div><h3>特定機台導引</h3><p>對照實際介面，標出選項、按鈕與取件位置。</p></div></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-check"/></svg><div><h3>AI 輔助與人工核對</h3><p>由 AI 整理操作步驟，再逐項核對畫面與提示。</p></div></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-check"/></svg><div><h3>相同設備內容複用</h3><p>同機型、同版本的設備確認適用後可共用指引。</p></div></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-check"/></svg><div><h3>降低現場導入需求</h3><p>從既有設備的操作流程評估可行性。</p></div></li>
         </ul>
+      </div>
+    </section>
+    <section id="business" class="section business" aria-labelledby="business-title">
+      <div class="wrap">
+        <p class="kicker" lang="en">FOR ORGANIZATIONS</p>
+        <h2 id="business-title">讓更多顧客能獨立使用您的服務。</h2>
+        <p class="intro">從一台設備、一項常需要人員協助的任務開始。TapAble 和現場團隊一起記錄流程、製作手機指引，邀請使用者實測，再依結果評估是否擴大導入。</p>
+        <div class="collab-audience">
+          <h3>適合哪些合作夥伴？</h3>
+          <p>連鎖餐飲與零售門市可從自助點餐、結帳開始。學校、醫療院所及公共服務單位可提出列印、報到或申辦需求。設備供應商可共同評估同型機台的導引方式，社福機構也能參與需求研究與測試。</p>
+        </div>
+        <ul role="list" class="org-list">
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-check"/></svg><div><h3>沿用既有設備</h3><p>先核對機型和介面版本，評估能否以手機導引減少硬體改裝。</p></div></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-check"/></svg><div><h3>找出操作難點</h3><p>觀察使用者在哪一步停下、重試或求助，讓現場團隊知道優先改善哪裡。</p></div></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-check"/></svg><div><h3>評估跨據點導入</h3><p>比對不同據點的機台與流程，確認相符後才共用已核對的指引。</p></div></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#v-check"/></svg><div><h3>檢驗服務改善成效</h3><p>以任務完成情況、求助次數與操作時間，評估指引是否有幫助。</p></div></li>
+        </ul>
+        <p class="who">想討論合作？請告訴我們設備在哪裡、提供什麼服務，以及使用者最常在哪一步需要協助。</p>
+        <div class="actions">
+          <a data-network="line" data-event="click_pilot" class="btn primary pilot" href="https://line.me/R/ti/p/@884qyjsz" target="_blank" rel="noopener noreferrer" aria-label="申請場域試辦，開啟 LINE 官方帳號（另開分頁）">申請場域試辦 <svg class="icon" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a>
+          <a data-network="line" data-event="click_business" class="btn outlined" href="https://line.me/R/ti/p/@884qyjsz" target="_blank" rel="noopener noreferrer" aria-label="洽詢合作與展示，開啟 LINE 官方帳號（另開分頁）">洽詢合作與展示 <svg class="icon" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a>
+        </div>
+        <p class="fine" id="channel-note">兩個入口皆前往 TapAble 的 LINE 官方帳號。加入好友後，請留言說明試辦或展示需求。</p>
+        <a href="#deployment" class="process-link">查看五個導入步驟 <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+      </div>
+    </section>
+    <section id="deployment" class="section deployment" aria-labelledby="deploy-title">
+      <div class="wrap">
+        <p class="kicker" lang="en">DEPLOYMENT PROCESS</p>
+        <h2 id="deploy-title">從一台設備開始，讓改變發生。</h2>
+        <p class="intro">以下為預計合作流程。實際試辦範圍、費用及時程依場域需求個別評估。</p>
+        <ol class="timeline">
+          <li><span aria-hidden="true">01</span><h3>提出合作需求</h3><p>了解場域、設備及使用問題。</p></li>
+          <li><span aria-hidden="true">02</span><h3>場域與設備評估</h3><p>確認介面版本、環境與可行性。</p></li>
+          <li><span aria-hidden="true">03</span><h3>建立語音導引</h3><p>記錄操作流程，由 AI 輔助整理，再由人員核對。</p></li>
+          <li><span aria-hidden="true">04</span><h3>使用者實地測試</h3><p>安排現場測試，依使用者回饋調整內容。</p></li>
+          <li><span aria-hidden="true">05</span><h3>部署與持續維護</h3><p>依合作需求規劃部署、介面更新及維護。</p></li>
+        </ol>
+      </div>
+    </section>
+    <section id="partners" class="section partners" aria-labelledby="partners-title" hidden>
+      <div class="wrap">
+        <p class="kicker" lang="en">OUR PARTNERS</p>
+        <h2 id="partners-title">一起讓無障礙成為日常。</h2>
+        <ul role="list" id="partner-list" class="partner-list"></ul>
       </div>
     </section>
     <section id="awards" class="section awards" aria-labelledby="award-title">
@@ -268,47 +389,47 @@
         </div>
         <p class="sr-only" id="result-count" role="status">共 9 項紀錄</p>
         <ul id="results" role="list">
-          <li class="place" data-region="tw">
+          <li class="place" data-award="buildmode" data-region="tw">
             <span class="region">2026 <small>臺灣</small></span>
             <span class="event">BUILDMODE GEN-AI Hackathon 2026</span>
             <strong>亞軍</strong>
           </li>
-          <li class="place" data-region="tw">
+          <li class="place" data-award="commerce" data-region="tw">
             <span class="region">2026 <small>臺灣</small></span>
             <span class="event">全國商管暨跨域創新實務專題競賽</span>
             <strong>季軍</strong>
           </li>
-          <li class="place" data-region="tw">
+          <li class="place" data-award="line-ai" data-region="tw">
             <span class="region">2026 <small>臺灣</small></span>
             <span class="event">LINE AI 創新創業競賽</span>
             <strong>季軍</strong>
           </li>
-          <li class="place" data-region="tw">
+          <li class="place" data-award="aida" data-region="tw">
             <span class="region">2026 <small>臺灣</small></span>
             <span class="event">AIDA AI 創意設計大賽（台灣人工智慧協會）</span>
             <strong>特優獎</strong>
           </li>
-          <li class="final" data-region="tw">
+          <li class="final" data-award="yunus" data-region="tw">
             <span class="region">2026 <small>臺灣</small></span>
             <span class="event">第六屆台灣尤努斯創新獎</span>
             <strong>入圍決賽（233取10）</strong>
           </li>
-          <li class="final" data-region="tw">
+          <li class="final" data-award="3s" data-region="tw">
             <span class="region">2026 <small>臺灣</small></span>
             <span class="event">第十屆 3S 創客競賽</span>
             <strong>入圍獎</strong>
           </li>
-          <li class="place" data-region="tw">
+          <li class="place" data-award="hsinchu" data-region="tw">
             <span class="region">2026 <small>臺灣</small></span>
             <span class="event">新竹縣青春靚點子全國學生創業挑戰賽</span>
             <strong>季軍</strong>
           </li>
-          <li class="place" data-region="hk">
+          <li class="place" data-award="polyu" data-region="hk">
             <span class="region">2026–2027 <small>香港夥伴</small></span>
             <span class="event">香港理工大學 PolyU Micro Fund</span>
             <strong>Semi-final Winner A</strong>
           </li>
-          <li class="final" data-region="hk">
+          <li class="final" data-award="hksec" data-region="hk">
             <span class="region">2026–2027 <small>香港夥伴</small></span>
             <span class="event">香港社會創業挑戰賽（HKSEC）</span>
             <strong>準決賽</strong>
@@ -317,25 +438,175 @@
         <p class="region-note">香港夥伴以 TapAble 香港版參與兩項計畫。</p>
       </div>
     </section>
-    <section id="contact" class="section contact" aria-labelledby="contact-title">
+    <section id="team" class="section team" aria-labelledby="team-title">
       <div class="wrap">
-        <p class="kicker" lang="en">CONNECT WITH US</p>
-        <h2 id="contact-title">與 TapAble 聯繫</h2>
-        <div class="channels">
-          <a class="channel" aria-label="LINE 官方帳號 @884qyjsz（另開分頁）" target="_blank" rel="noopener noreferrer" href="https://line.me/R/ti/p/@884qyjsz"><svg class="icon" aria-hidden="true"><use href="#line"/></svg><span><b>LINE 官方帳號</b><small>@884qyjsz</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a>
-          <a class="channel" aria-label="Instagram @tapable_（另開分頁）" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/tapable_?bqrl=cHBvMWltZGFoMnI0"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg><span><b>Instagram</b><small>@tapable_</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a>
-          <a class="channel" aria-label="YouTube 觀看產品介紹影片（另開分頁）" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=2scmBUHF5O8"><svg class="icon" aria-hidden="true"><use href="#youtube"/></svg><span><b>YouTube</b><small>觀看產品介紹影片</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a>
+        <p class="kicker" lang="en">OUR TEAM</p>
+        <h2 id="team-title">認識 TapAble 團隊</h2>
+        <p class="intro">TapAble「瑤光深鯨」結合產品設計、軟體工程、使用者研究與商業開發。從訪談、導引原型到機台實測，八位成員與視障使用者一起檢查每一步，將現場經驗帶回產品設計。</p>
+        <ul class="people" role="list">
+          <li>
+            <div class="member-name">
+              <span class="portrait" data-member="m01"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14a8 8 0 1 1 14 0l-3.2 4H8.2zM9 22h6M12 18v-7m-2-1 2 2 2-2"/></svg></span>
+              <div><h3>徐浩華</h3><p class="role">產品與技術</p></div>
+            </div>
+            <div class="expertise"><span class="sr-only">核心專長</span><span>產品規劃</span><span>AI 輔助建檔</span></div>
+            <p class="bio">設計使用者訪談，開發首版語音導引原型，建立 AI 輔助整理機台流程的方式。</p>
+            <p class="school">國立臺北科技大學<wbr>經營管理系</p>
+          </li>
+          <li>
+            <div class="member-name">
+              <span class="portrait" data-member="m02"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 3l-4 18"/></svg></span>
+              <div><h3>洪聖崴</h3><p class="role">軟體工程</p></div>
+            </div>
+            <div class="expertise"><span class="sr-only">核心專長</span><span>網頁前端</span><span>LINE 服務維護</span></div>
+            <p class="bio">開發模擬點餐頁，維護 LINE 官方帳號及上線的機台引導頁，串起從手機進入服務的流程。</p>
+            <p class="school">國立臺北科技大學<wbr>經營管理系</p>
+          </li>
+          <li>
+            <div class="member-name">
+              <span class="portrait" data-member="m03"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M8 12v-2m2.5 2V7.5M13 12v-1"/></svg></span>
+              <div><h3>林亭汝</h3><p class="role">使用者研究</p></div>
+            </div>
+            <div class="expertise"><span class="sr-only">核心專長</span><span>需求分析</span><span>操作實測</span></div>
+            <p class="bio">整理視障使用者的訪談和實測紀錄，找出影響獨立操作的步驟，提供介面改進方向。</p>
+            <p class="school">國立臺北科技大學<wbr>經營管理系</p>
+          </li>
+          <li>
+            <div class="member-name">
+              <span class="portrait" data-member="m04"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2 6 3 9 3v6c0 4.6-3.5 8.3-9 11-5.5-2.7-9-6.4-9-11V5c3 0 6-1 9-3Z"/><path d="m8.5 11 2.4 2.5 4.8-5"/></svg></span>
+              <div><h3>范振恩</h3><p class="role">商業與合規</p></div>
+            </div>
+            <div class="expertise"><span class="sr-only">核心專長</span><span>商業模式</span><span>金融合規</span></div>
+            <p class="bio">整理金融服務的合規要求，規劃場域安全措施，評估產品的合作與收費方式。</p>
+            <p class="school">銘傳大學<wbr>財務金融學系</p>
+          </li>
+          <li>
+            <div class="member-name">
+              <span class="portrait" data-member="m05"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 16v-3m6 3v-5m6 5V9M3 9l5-3 4 1 7-5m-5 0h5v5"/></svg></span>
+              <div><h3>劉芯妤</h3><p class="role">市場開發</p></div>
+            </div>
+            <div class="expertise"><span class="sr-only">核心專長</span><span>場域調研</span><span>商務提案</span></div>
+            <p class="bio">蒐集校園成績列印機的現場資料，將使用需求整理成對外提案，主講 LINE AI 競賽決選簡報。</p>
+            <p class="school">國立臺北科技大學<wbr>經營管理系</p>
+          </li>
+          <li>
+            <div class="member-name">
+              <span class="portrait" data-member="m06"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9l7 8-8 8-8-7zM4 4l6.3 6.3M10 22l12-12"/><circle cx="11.5" cy="11.5" r="2"/></svg></span>
+              <div><h3>鄭博仁</h3><p class="role">UI／UX 設計</p></div>
+            </div>
+            <div class="expertise"><span class="sr-only">核心專長</span><span>介面設計</span><span>無障礙體驗</span></div>
+            <p class="bio">負責點餐頁改版，調整字級、色彩對比及按鈕名稱，讓每一步的操作目的更清楚。</p>
+            <p class="school">東吳大學<wbr>資料科學系</p>
+          </li>
+          <li>
+            <div class="member-name">
+              <span class="portrait" data-member="m07"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div><h3>呂詠捷</h3><p class="role">場域實測與營運</p></div>
+            </div>
+            <div class="expertise"><span class="sr-only">核心專長</span><span>場域協調</span><span>專案執行</span></div>
+            <p class="bio">協調實測場地、參與者時間與現場動線，彙整使用回饋並追蹤修正進度。</p>
+            <p class="school">國立高雄科技大學<wbr>漁業科技與管理系</p>
+          </li>
+          <li>
+            <div class="member-name">
+              <span class="portrait" data-member="m08"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3.5"/><path d="M4 6v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0"/></svg></span>
+              <div><h3>曾瀚平</h3><p class="role">系統架構與軟體開發</p></div>
+            </div>
+            <div class="expertise"><span class="sr-only">核心專長</span><span>後端架構</span><span>AI 模組整合</span></div>
+            <p class="bio">規劃後端 API 與資料庫架構，參與 AI 辨識及語音導引模組的開發與系統整合。</p>
+            <p class="school">國立陽明交通大學<wbr>資訊管理所</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section id="faq" class="details-section" aria-labelledby="faq-title">
+      <div class="wrap details-grid">
+        <div><p class="kicker" lang="en">FAQ</p><h2 id="faq-title">常見問題</h2></div>
+        <div class="faq-list">
+          <div class="faq-group" id="faq-group-1"><h3>產品與使用方式</h3>
+            <div class="notes">
+              <details id="faq-1"><summary>TapAble 是什麼？</summary><p>TapAble 是數位服務的友善操作解決方案。我們以無障礙為核心，用手機文字和語音逐步說明公共觸控機台的操作方式，協助視障者和不熟悉設備的人找到選項、確認步驟。</p></details>
+              <details id="faq-2"><summary>使用 TapAble 需要付費嗎？</summary><p>目前視障使用者可以免費使用 TapAble。</p></details>
+              <details id="faq-3"><summary>需要另外下載 App 嗎？</summary><p>引導頁透過手機網頁開啟，搭配 iPhone 的 VoiceOver 或 Android 的 TalkBack，不必另外安裝 TapAble App。</p></details>
+              <details id="faq-4" open><summary>目前可以體驗哪些功能？</summary><p>目前可從 LINE 官方帳號查看機台引導頁。校園成績列印機已有導引原型，NFC 感應入口仍在測試。點餐頁供模擬操作，尚未串接店家，不會送出真實訂單或扣款。</p></details>
+            </div>
+          </div>
+          <div class="faq-group" id="faq-group-2"><h3>功能與設備支援</h3>
+            <div class="notes">
+              <details id="faq-5"><summary>TapAble 如何建立機台導引？</summary><p>團隊先錄下機台的實際操作過程，再用 AI 整理每個步驟，最後由人員逐一核對畫面、按鈕位置和提示內容。同一機型、相同版本的設備確認適用後可以共用這份說明。</p></details>
+              <details id="faq-6"><summary>所有觸控機台都可以使用 TapAble 嗎？</summary><p>目前僅適用於已有相符導引的設備。其他機型需要先評估介面與操作流程，再建立對應的導引。</p></details>
+              <details id="faq-7"><summary>機台介面更新後怎麼辦？</summary><p>機台介面或流程有變動時，原有導引可能需要重新確認及更新。發現畫面與說明不一致，歡迎透過 LINE 官方帳號回報。</p></details>
+              <details id="faq-8"><summary>手機沒有 NFC 功能也能使用嗎？</summary><p>可以從 LINE 官方帳號進入引導頁，再從機台清單選擇相符的設備。NFC 感應入口仍在測試。</p></details>
+            </div>
+          </div>
+          <div class="faq-group" id="faq-group-3"><h3>隱私與可靠性</h3>
+            <div class="notes">
+              <details id="faq-9"><summary>TapAble 能確認機台目前的操作狀態嗎？</summary><p>目前的導引提供預先整理的操作說明，無法即時確認機台狀態。是否完成操作，仍須以現場設備的實際結果為準。</p></details>
+              <details id="faq-10"><summary>如果操作提示與現場設備不同怎麼辦？</summary><p>請先停止操作，避免依照不相符的指引繼續進行。必要時請現場人員協助，並透過 LINE 官方帳號向團隊回報。</p></details>
+            </div>
+          </div>
+          <div class="faq-group" id="faq-group-4"><h3>企業與機構合作</h3>
+            <div class="notes">
+              <details id="faq-12"><summary>哪些單位可以申請合作？</summary><p>歡迎學校、企業、公共服務機構、社福組織及自助設備業者與團隊聯繫，共同評估適合的合作方式。</p></details>
+              <details id="faq-13"><summary>導入 TapAble 需要更換設備嗎？</summary><p>團隊會依照現有設備的操作介面、硬體環境及使用需求評估導入方式。</p></details>
+              <details id="faq-14"><summary>可以從單一機台開始試辦嗎？</summary><p>歡迎提出單一機台或小型場域的試辦需求，團隊將依照實際情況評估可行性。</p></details>
+              <details id="faq-15"><summary>合作費用如何計算？</summary><p>合作內容可依設備數量、介面複雜程度及場域需求個別討論，歡迎透過 LINE 官方帳號洽詢。</p></details>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="kicker" lang="en">CONNECT WITH US</p>
+        <h2 id="contact-title">一起，讓每一次觸碰都有更多可能。</h2>
+        <p class="intro">無論您想體驗 TapAble、分享使用經驗，或為您的場域導入更友善的服務，我們都期待聽見您的想法。</p>
+        <div class="connect">
+          <div><h3>我想使用 TapAble</h3><a data-network="line" data-event="click_contact" class="btn primary" href="https://line.me/R/ti/p/@884qyjsz" target="_blank" rel="noopener noreferrer" aria-label="加入 LINE 官方帳號，開啟 LINE 官方帳號（另開分頁）">加入 LINE 官方帳號 <svg class="icon" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a></div>
+          <div><h3>我想與 TapAble 合作</h3><a data-network="line" data-event="click_business" class="btn outlined" href="https://line.me/R/ti/p/@884qyjsz" target="_blank" rel="noopener noreferrer" aria-label="LINE 合作洽詢，開啟 LINE 官方帳號（另開分頁）">LINE 合作洽詢 <svg class="icon" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a></div>
+        </div>
+        <p class="fine">以上皆透過 LINE 官方帳號 <bdi>@884qyjsz</bdi> 聯繫。</p>
+      </div>
+    </section>
   </main>
-  <footer>
+  <footer id="footer">
+    <nav aria-label="頁尾導覽" class="wrap foot-nav">
+      <div><h2>產品</h2>
+        <a href="#problem">產品介紹</a>
+        <a href="#how-it-works">操作方式</a>
+        <a href="#demo">產品體驗</a>
+        <a href="#faq">常見問題</a>
+      </div>
+      <div><h2>關於我們</h2>
+        <a href="#team">團隊介紹</a>
+        <a href="#awards">獲獎紀錄</a>
+        <a href="#impact">社會影響力</a>
+        <a href="#stories">使用者故事</a>
+      </div>
+      <div><h2>合作</h2>
+        <a href="#business">商業合作</a>
+        <a href="#deployment">試辦流程</a>
+        <a href="#partners" hidden>合作夥伴</a>
+        <a href="#contact">聯絡我們</a>
+      </div>
+      <div><h2>其他</h2>
+        <a data-network="line" data-event="click_contact" class="footer-link" href="https://line.me/R/ti/p/@884qyjsz" target="_blank" rel="noopener noreferrer" aria-label="問題回報，開啟 LINE 官方帳號（另開分頁）">問題回報 <svg class="icon" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a>
+      </div>
+      <div><h2>社群</h2>
+        <a data-network="line" class="footer-link" href="https://line.me/R/ti/p/@884qyjsz" target="_blank" rel="noopener noreferrer" aria-label="LINE，開啟 LINE 官方帳號（另開分頁）">LINE <svg class="icon" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a>
+        <a data-network="instagram" class="footer-link" href="https://www.instagram.com/tapable_?bqrl=cHBvMWltZGFoMnI0" target="_blank" rel="noopener noreferrer" aria-label="Instagram，開啟 Instagram（另開分頁）">Instagram <svg class="icon" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a>
+        <a data-network="youtube" class="footer-link" href="https://www.youtube.com/watch?v=2scmBUHF5O8" target="_blank" rel="noopener noreferrer" aria-label="YouTube，開啟 YouTube（另開分頁）">YouTube <svg class="icon" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a>
+      </div>
+    </nav>
     <div class="wrap foot">
-      <a class="brand" href="#top" aria-label="TapAble 首頁"><img src="assets/tapable-inverse.png" alt="TapAble" width="369" height="286"></a>
+      <a class="brand" href="#top" aria-label="TapAble 首頁"><img loading="lazy" src="assets/tapable-inverse.webp" alt="TapAble" width="220" height="171"></a>
       <p lang="en">A World Within Reach.</p>
       <small>© 2026 TapAble 瑤光深鯨</small>
       <a class="back" href="#top" aria-label="回到頁首"><svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
     </div>
   </footer>
+  <script src="data/content.js"></script>
+  <script src="render.js"></script>
+  <script src="site.js?v=2.1"></script>
 </body>
 </html>

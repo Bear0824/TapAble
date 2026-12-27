@@ -19,6 +19,7 @@
   steps.forEach((step, index) => {
     step.addEventListener('click', () => displayStep(index));
     step.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
       const targets = {ArrowDown: index+1, ArrowRight: index+1, ArrowUp: index-1, ArrowLeft: index-1, Home: 0, End: steps.length-1};
       if (!Object.hasOwn(targets, event.key)) return;
       event.preventDefault();
@@ -32,12 +33,16 @@
 (() => {
   const navigation = document.querySelector('#navigation');
   const toggle = document.querySelector('.menu-button');
-  const navLinks = [...navigation.querySelectorAll('a')];
-  const areas = navLinks.map(a => document.querySelector(a.hash));
+  const navLinks = [...navigation.querySelectorAll('a:not([hidden])')];
+  const groups = {
+    solution:'problem', demo:'how-it-works', stories:'impact', advantages:'applications',
+    deployment:'business',partners:'business',team:'awards',faq:'awards'
+  };
+  const areas = [...document.querySelectorAll('main section[id]:not([hidden])')];
   const awardSection = document.querySelector('#awards');
   const filterGroup = awardSection.querySelector('.filters');
   const bar = document.querySelector('.bar');
-  const narrow = matchMedia('(max-width:900px)');
+  const narrow = matchMedia('(max-width:68.75em)');
   function openMenu(open) {
     toggle.setAttribute('aria-expanded',String(open));
     toggle.setAttribute('aria-label',open ? '關閉導覽選單' : '開啟導覽選單');
@@ -69,6 +74,23 @@
   document.addEventListener('click',dismiss);
   document.addEventListener('focusin',dismiss);
   narrow.addEventListener('change',()=>openMenu(false));
+  // Browser zoom and user font settings can make the navigation wider than the viewport.
+  const root = document.documentElement;
+  const em = document.createElement('span');
+  em.className='measure-type';
+  em.setAttribute('aria-hidden','true');
+  bar.append(em);
+  new ResizeObserver(([entry])=>{
+    const size=Math.ceil(entry.borderBoxSize[0].blockSize);
+    if (size>85) root.style.setProperty('--bar-offset',size+'px');
+    else root.style.removeProperty('--bar-offset');
+  }).observe(bar);
+  const typeWatch = new ResizeObserver(([entry])=>{
+    const large=entry.contentRect.width>19;
+    root.classList.toggle('large-type',large);
+    if (navigation.classList.contains('open')) openMenu(false);
+  });
+  typeWatch.observe(em);
   let queued = false;
   function markLocation() {
     queued = false;
@@ -80,10 +102,12 @@
       const rect = section.getBoundingClientRect();
       return rect.top <= y && rect.bottom > y;
     });
-    if (atBottom) active = areas.length - 1;
+    if (atBottom && scrollY > 0) active = areas.length - 1;
     if (usingFilters) active = areas.indexOf(awardSection);
-    navLinks.forEach((link,index) => {
-      if (index === active) link.setAttribute('aria-current','location');
+    const id=areas[active]?.id;
+    const current=navLinks.some(a=>a.hash==='#'+id) ? id : groups[id];
+    navLinks.forEach(link => {
+      if (link.hash === '#'+current) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
     });
   }
@@ -95,7 +119,7 @@
   }
   window.addEventListener('scroll', update, {passive:true});
   window.addEventListener('resize', update);
-  window.addEventListener('load', update);
+  if (location.hash) window.addEventListener('load', update);
   filterGroup.addEventListener('focusin',update);
   filterGroup.addEventListener('focusout',update);
   const choices = [...document.querySelectorAll('[data-choice]')];
