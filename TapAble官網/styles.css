@@ -11,7 +11,7 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url('assets/fonts/notosanstc.woff2?v=2.1') format('woff2');
+  src: url('assets/fonts/notosanstc.woff2?v=2.1.1') format('woff2');
 }
 :root {
   --ink: #111111;
