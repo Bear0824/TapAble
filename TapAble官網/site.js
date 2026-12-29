@@ -8,6 +8,22 @@
   hint.textContent = steps[0].querySelector('.explain').textContent;
   document.querySelector('.product-layout').classList.add('interactive');
 
+  const viewer = document.getElementById('guide-viewer');
+  const zoom = document.querySelector('.zoom-guide');
+  if (typeof viewer.showModal === 'function') {
+    zoom.hidden = false;
+    zoom.addEventListener('click', () => {
+      const image = viewer.querySelector('img') || new Image();
+      image.alt = guide.alt;
+      image.src = guide.src;
+      if (!image.isConnected) viewer.append(image);
+      viewer.querySelector('strong').textContent = caption.textContent;
+      zoom.focus({preventScroll:true});
+      viewer.showModal();
+    });
+    viewer.querySelector('button').addEventListener('click', () => viewer.close());
+  }
+
   function displayStep(index) {
     const current = steps[index];
     steps.forEach(step => step.setAttribute('aria-pressed', String(step === current)));
@@ -81,8 +97,10 @@
   em.setAttribute('aria-hidden','true');
   bar.append(em);
   new ResizeObserver(([entry])=>{
-    const size=Math.ceil(entry.borderBoxSize[0].blockSize);
-    if (size>85) root.style.setProperty('--bar-offset',size+'px');
+    const size=entry.borderBoxSize?.[0]?.blockSize ?? bar.getBoundingClientRect().height;
+    // Let CSS follow orientation changes unless wrapped text makes the header taller.
+    const minimum=parseFloat(getComputedStyle(bar.querySelector('.bar-content')).minHeight);
+    if (Math.round(entry.contentRect.height)>Math.round(minimum)) root.style.setProperty('--bar-offset',size+'px');
     else root.style.removeProperty('--bar-offset');
   }).observe(bar);
   const typeWatch = new ResizeObserver(([entry])=>{

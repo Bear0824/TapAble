@@ -73,10 +73,10 @@
   <link rel="icon" type="image/png" href="assets/tapable.png">
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/notosanstc.woff2?v=2.1.1" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5010b2b8cf">
+  <link rel="stylesheet" href="styles.css?v=9ca0f9c66c">
   <link rel="preload" as="script" href="data/content.js">
   <link rel="preload" as="script" href="render.js">
-  <link rel="preload" as="script" href="site.js?v=2.1">
+  <link rel="preload" as="script" href="site.js?v=03f8360f88">
 </head>
 <body id="top">
   <a class="skip" href="#main">跳至主要內容</a>
@@ -138,7 +138,7 @@
     <section class="hero" aria-labelledby="headline">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="headline" lang="en">Access<br>For All<span>.</span></h1>
+          <h1 id="headline" lang="en">Access <br>For All<span>.</span></h1>
           <p class="tagline" lang="en">Every Touch Matters.</p>
           <p class="hero-zh">數位服務的友善操作解決方案</p>
           <p class="hero-text">TapAble 透過手機感應、語音導引與友善操作介面，降低數位服務的使用門檻，讓數位弱勢族群也能自主完成日常操作，促進數位平權與社會共融。</p>
@@ -265,6 +265,9 @@
             <div class="screen-frame">
               <img loading="lazy" decoding="async" id="guide-image" src="assets/guide.jpg" alt="引導頁列出北科大成績列印暨自動化繳費機，共有八個步驟。" width="520" height="988">
             </div>
+            <button type="button" class="zoom-guide" aria-label="放大操作畫面" aria-haspopup="dialog" aria-controls="guide-viewer" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg>
+            </button>
           </div>
           <figcaption aria-live="polite"><span id="guide-caption">選擇機台</span> <span aria-hidden="true">／</span> 成績列印機原型畫面</figcaption>
         </figure>
@@ -605,8 +608,14 @@
       <a class="back" href="#top" aria-label="回到頁首"><svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
     </div>
   </footer>
+  <dialog class="guide-viewer" id="guide-viewer" aria-labelledby="viewer-title">
+    <div>
+      <strong id="viewer-title">操作畫面</strong>
+      <button type="button" autofocus>關閉<svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button>
+    </div>
+  </dialog>
   <script src="data/content.js"></script>
   <script src="render.js"></script>
-  <script src="site.js?v=2.1"></script>
+  <script src="site.js?v=03f8360f88"></script>
 </body>
 </html>
